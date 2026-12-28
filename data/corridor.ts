@@ -40,7 +40,8 @@ export type Work = {
   sources: Source[];
 };
 
-const src = {
+/** The reports this page relies on. */
+export const src = {
   pipeline: {
     title: "K-IV pipeline-laying work on University Road remains incomplete even after a year",
     publisher: "Dawn",
@@ -58,6 +59,18 @@ const src = {
     publisher: "The Express Tribune",
     date: "2026-12-24",
     url: "https://tribune.com.pk/story/2647174/city-braces-for-another-dig",
+  },
+  handover: {
+    title: "K-IV work delays University Road opening until Dec 31",
+    publisher: "The Express Tribune",
+    date: "2026-10-28",
+    url: "https://tribune.com.pk/story/2637331/k-iv-work-delays-university-road-opening-until-dec-31",
+  },
+  reopened: {
+    title: "Karachi reopens parts of newly constructed major road",
+    publisher: "ProPakistani",
+    date: "2026-07-13",
+    url: "https://propakistani.pk/2026/07/13/karachi-reopens-parts-of-newly-constructed-major-road/",
   },
   closure: {
     title: "Traffic rerouted between Hassan Square and NIPA",
@@ -154,6 +167,8 @@ export const landmarks = [
   place("Safoora Chowrangi", 67.1561, 24.9392),
 ];
 const at = (name: string) => landmarks.find((l) => l.name === name)!.at;
+/** Middle of the elevated U-turn near Karachi University, as mapped in OpenStreetMap. */
+export const uTurn = 11700;
 export const corridorEnd = at("Safoora Chowrangi") + 550;
 
 export const works: Work[] = [
@@ -173,7 +188,7 @@ export const works: Work[] = [
     ],
     drivers: [
       "Expect narrowed lanes and slow traffic beside the median.",
-      "Traffic police closed the Jail Road to Mazar-e-Quaid route on 9 May. No report says whether it has fully reopened.",
+      "The Jail Road to Mazar-e-Quaid route, closed on 9 May, was reported open again on 13 July.",
     ],
     builder: "FWO (lanes and drains) for TransKarachi",
     owner: "transkarachi",
@@ -184,7 +199,7 @@ export const works: Work[] = [
     },
     progress: "No figure published for this stretch",
     reported: "2026-11-17",
-    sources: [src.adb, src.tour, src.lot2, src.service],
+    sources: [src.adb, src.tour, src.lot2, src.reopened, src.service],
   },
   {
     id: "globe",
@@ -207,10 +222,11 @@ export const works: Work[] = [
     kinds: ["Red Line BRT"],
     condition: "Works",
     span: [at("Jail Chowrangi"), at("Hassan Square")],
-    sides: { east: "Works", west: "Works" },
-    summary: "Traffic lanes and storm drains are being rebuilt beside the unfinished Red Line corridor.",
+    sides: { east: "Open", west: "Open" },
+    summary:
+      "New lanes opened in both directions in July. The Red Line bus corridor in the middle is still to be built.",
     work: [
-      "FWO is rebuilding the mixed-traffic lanes, service roads and drains.",
+      "FWO rebuilt the traffic lanes between Jail Road and Hassan Square. Both directions were reported open on 13 July.",
       "The Red Line bus corridor and stations are waiting on the re-tendered Lot 2 contract.",
     ],
     drivers: [
@@ -223,9 +239,9 @@ export const works: Work[] = [
       label: "Traffic lanes and drains",
       note: "The first 90-day target, set in April, passed in late July.",
     },
-    progress: "No figure published for this stretch",
+    progress: "Traffic lanes open. No figure published for the bus corridor",
     reported: "2026-11-17",
-    sources: [src.adb, src.tour, src.lot2, src.fwo],
+    sources: [src.adb, src.tour, src.lot2, src.reopened, src.fwo],
   },
   {
     id: "hassan-uturn",
@@ -272,7 +288,7 @@ export const works: Work[] = [
     },
     progress: "1.4 of 2.7 km has passed its pressure test",
     reported: "2026-12-24",
-    sources: [src.dig, src.risk, src.pipeline, src.closure, src.diversions],
+    sources: [src.dig, src.risk, src.pipeline, src.closure, src.diversions, src.handover],
   },
   {
     id: "nipa-mosamiyat",
@@ -284,7 +300,8 @@ export const works: Work[] = [
     summary:
       "Red Line work past Safari Park, NED and Karachi University. The service road towards NIPA was closed in May.",
     work: [
-      "FWO is rebuilding the mixed-traffic lanes, service roads and drains.",
+      "NIPA to Safari Park was reported rebuilt and open on 13 July.",
+      "FWO is rebuilding the mixed-traffic lanes, service roads and drains further on, as far as the Met Office.",
       "The bus corridor and stations are waiting on the re-tendered Lot 2 contract.",
       "The Bagh-e-Karachi bus depot, at the old Aladin Park, is due in July 2027.",
     ],
@@ -299,16 +316,16 @@ export const works: Work[] = [
       label: "Traffic lanes and drains",
       note: "The new bus corridor contractor gets 18 months from award.",
     },
-    progress: "No figure published for this stretch",
+    progress: "NIPA to Safari Park open. No figure published for the rest",
     reported: "2026-11-17",
-    sources: [src.adb, src.tour, src.lot2, src.service],
+    sources: [src.adb, src.tour, src.lot2, src.reopened, src.service],
   },
   {
     id: "ku-uturn",
     name: "Karachi University elevated U-turn",
     kinds: ["Now open", "Red Line BRT"],
     condition: "Open",
-    span: [at("Karachi University") + 380, at("Karachi University") + 380],
+    span: [uTurn, uTurn],
     summary: "Open since 5 November for drivers from Safoora turning back. The limit is 30 km/h.",
     work: [
       "The first elevated U-turn to open on the Red Line. TransKarachi calls it KU Elevated U-Turn 2.",
@@ -323,7 +340,7 @@ export const works: Work[] = [
     progress: "Open to traffic",
     reported: "2026-11-10",
     approximate:
-      "Reports place this near Karachi University without naming the gate, so the pin is approximate.",
+      "Reports place this near Karachi University without naming the gate. The position is the elevated U-turn mapped there in OpenStreetMap.",
     sources: [src.limit, src.uturn],
   },
   {

@@ -20,12 +20,13 @@ npm run build
 npm start
 ```
 
-The app uses TypeScript, React, Tailwind CSS, Inter, Plus Jakarta Sans, Lucide, Framer Motion, MapLibre GL JS and Recharts. Deployment requires a Next.js compatible Node server. Serve over HTTPS for browser geolocation outside localhost.
+The app uses TypeScript, React, Tailwind CSS, Inter, Plus Jakarta Sans, Lucide, Framer Motion, MapLibre GL JS, three.js and Recharts. Deployment requires a Next.js compatible Node server. Serve over HTTPS for browser geolocation outside localhost.
 
 ## Try the portal
 
 - **Overview** at `/` shows the University Road closure, the pipeline deadline, today's headline count, your open reports, the city map, tracked projects and the news.
 - **University Road** at `/university-road` maps both carriageways from Numaish to Safoora. Red dashes are closed, purple carries traffic both ways, amber is open beside construction and green is new and open. Select a stretch or pin for diversions, the builder, the deadline and sources. Tap anywhere else to drop a pin and report a problem there. **Check my trip** lists the works between two landmarks for your direction. Each entry has its own link, such as `/university-road#hassan-nipa`.
+- **3D model** on the same page, or at `/university-road?view=3d`, shows the whole road in 3D. Zoom into the trench, step through the reported stages from November 2025 to the planned finish, fly along the road, make the ground over the water mains see-through, and tap to report a spot. It is a model built from published reports, not a live camera. The daylight and haze follow Karachi now. Cars, machines, trench depth and bus station places are illustrative.
 - **Projects** at `/projects` searches all project areas. University Road and the Green Line extension are sourced. The rest are marked Sample and are made up.
 - **Traffic & News** at `/traffic` groups the last seven days of headlines by day, with topic filters, search, a University Road filter, and today's weather and air quality. Speeds for other roads are samples.
 - **Leadership** at `/leadership` lists dated milestones with a link to each report.
@@ -42,6 +43,8 @@ The app uses TypeScript, React, Tailwind CSS, Inter, Plus Jakarta Sans, Lucide, 
 | `components/overview.tsx`, `analytics.tsx`, `news.tsx`, `use-news.ts` | Dashboard, charts, tracker, headlines and refresh |
 | `components/sections.tsx`, `inspection.tsx` | Directory, traffic, initiatives and project details |
 | `components/complaints.tsx`, `send-report.tsx`, `ui.tsx` | Reporting, sending to authorities, GPS, images, tickets, filters and shared controls |
+| `components/road-3d.tsx`, `lib/road3d/` | 3D model of University Road and its controls. three.js loads only when it opens |
+| `data/road-stages.ts` | What each stretch looked like at each reported stage, with sources. Edit it with `corridor.ts` when news changes |
 | `data/corridor.ts`, `corridor-geometry.ts` | University Road works with sources, and road lines from OpenStreetMap |
 | `data/authorities.ts` | Published contact details and which authority gets which report |
 | `data/projects.ts` | Typed projects and coordinates, derived GeoJSON FeatureCollection named roads |
@@ -54,7 +57,7 @@ The app uses TypeScript, React, Tailwind CSS, Inter, Plus Jakarta Sans, Lucide, 
 
 ## Map data and imagery
 
-The camera starts over Karachi at 48°. The city overview uses locally rendered [OpenFreeMap](https://openfreemap.org/) vector data with building and corridor extrusions. At zoom 13 and above the browser requests additional keyless road and building tiles. Users without WebGL get a pan-and-zoom perspective map with projected, clickable routes and markers. Extra online detail and building extrusions require WebGL. See [map credits](public/map/README.md) for OpenStreetMap data and licensing. The local assets are already built. To refresh from the online source run `node scripts/map.mjs` after clearing the ignored .karachi-cache directory. The script uses a fixed Karachi bounding box.
+The camera starts over Karachi at 48°. The city overview uses locally rendered [OpenFreeMap](https://openfreemap.org/) vector data with building and corridor extrusions. At zoom 13 and above the browser requests additional keyless road and building tiles. Users without WebGL get a pan-and-zoom perspective map with projected, clickable routes and markers. Extra online detail and building extrusions require WebGL. See [map credits](public/map/README.md) for OpenStreetMap data and licensing. The local assets are already built. To refresh from the online source run `node scripts/map.mjs` after clearing the ignored .karachi-cache directory. The script uses a fixed Karachi bounding box. The buildings, streets and bridges in the 3D model come from `public/map/corridor.json`. Rebuild it with `node --experimental-strip-types scripts/corridor.mjs`.
 
 The optional `NEXT_PUBLIC_MAPBOX_TOKEN` in .env.local enables a satellite underlay at high zoom. Use a public, URL-restricted token suitable for browser use. Rebuild after changing it. Without a token the app uses OpenFreeMap alone. Any Mapbox usage is subject to that provider’s terms.
 
@@ -62,7 +65,7 @@ The optional `NEXT_PUBLIC_MAPBOX_TOKEN` in .env.local enables a satellite underl
 
 ## What is real and what is not
 
-- **From published reports:** University Road, the Green Line extension and the milestones. Every entry shows its source and date. Nothing updates these automatically. To change one, edit `data/corridor.ts` or `data/projects.ts`, set `reported` and add the source.
+- **From published reports:** University Road, the Green Line extension and the milestones. Every entry shows its source and date. Nothing updates these automatically. To change one, edit `data/corridor.ts` and `data/road-stages.ts`, or `data/projects.ts`, set `reported` and add the source.
 - **Live:** headlines come from publishers' own RSS feeds, and weather and air quality from [Open-Meteo](https://open-meteo.com/). The server checks them at most every ten minutes. Only headlines and links are shown. Check each publisher's RSS terms, and Open-Meteo's non-commercial limit, before a commercial launch.
 - **Samples:** all other projects, speeds, budgets and complaints. They carry a Sample label or a dashed pin.
 

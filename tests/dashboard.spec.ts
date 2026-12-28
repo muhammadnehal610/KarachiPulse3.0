@@ -216,3 +216,39 @@ test("News failure is explained, and the last copy is kept", async ({ page }) =>
   await expect(page.locator(".daily").getByText(/Offline copy from/)).toBeVisible();
   await expect(page.locator(".daily .story")).toHaveCount(3);
 });
+test("University Road 3D model: zoom, stages, stops and reports", async ({ page }) => {
+  await page.goto("/university-road");
+  await page.getByRole("button", { name: "3D model" }).click();
+  await expect(page).toHaveURL(/view=3d/);
+  const canvas = page.locator(".road3d canvas");
+  await expect(canvas).toHaveAttribute("data-ready", "true", { timeout: 30000 });
+  const at = async (name: string) => Number(await canvas.getAttribute("data-" + name));
+  // It opens on the closed stretch.
+  await expect(page.locator(".road3d-now")).toContainText("Closed, dug up for pipes", {
+    timeout: 15000,
+  });
+  await expect(page.getByText(/not a live camera/)).toBeVisible();
+  await expect.poll(() => at("distance"), { timeout: 15000 }).toBeLessThan(200);
+  const before = await at("distance");
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  await expect.poll(() => at("distance")).toBeLessThan(before * 0.7);
+  await page.getByRole("button", { name: "Jun 2028" }).click();
+  await expect(page.locator(".road3d-now")).toContainText("Bus lanes finished");
+  await page.getByRole("button", { name: "Now", exact: true }).click();
+  await expect(page.locator(".road3d-story")).toContainText("1.4 of 2.7 km");
+  await page
+    .getByRole("button", { name: /NIPA to Mosamiyat/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/view=3d#nipa-mosamiyat/);
+  await expect.poll(() => at("along"), { timeout: 15000 }).toBeGreaterThan(10500);
+  await page.getByRole("slider").fill("4000");
+  await expect.poll(() => at("along")).toBeLessThan(4200);
+  await canvas.click({ position: { x: 220, y: 230 } });
+  await page.getByRole("button", { name: "Report this spot" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await expect(page).not.toHaveURL(/view=3d/);
+  await expect(canvas).toHaveCount(0);
+});

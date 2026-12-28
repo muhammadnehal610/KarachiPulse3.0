@@ -8,8 +8,21 @@ import {
   readRecords,
   toggleVote,
 } from "../data/complaints.ts";
+import {
+  contraflow,
+  mainLength,
+  mainTested,
+  NOW,
+  rebuilt,
+  segmentAt,
+  segments,
+  stateAt,
+  steps,
+  surfaces,
+} from "../data/road-stages.ts";
 import { authorities, routeReport } from "../data/authorities.ts";
 import {
+  corridorEnd,
   daysBetween,
   landmarks,
   lanes,
@@ -163,4 +176,32 @@ test("News keeps recent Karachi stories once and drops the rest", () => {
   assert.equal(items[1].topic, "Utilities");
   assert.equal(items[1].place.name, "Orangi Town");
   assert.equal(topicOf("Two killed in Karachi dumper accident"), "Safety");
+});
+test("3D stages cover the whole road and agree with the map today", () => {
+  let end = 0;
+  for (const g of segments) {
+    assert.equal(g.span[0], end);
+    end = g.span[1];
+  }
+  assert.ok(Math.abs(end - corridorEnd) < 1);
+  for (const list of segments.flatMap((g) => [g.east, g.west, g.track]))
+    for (const [id] of list) assert.ok(steps.some((s) => s.id === id));
+  for (const s of steps.filter((s) => !s.planned))
+    for (const source of s.sources) assert.ok(source.url.startsWith("https://") && source.date);
+  const today = (at) => {
+    const g = segmentAt(at);
+    return {
+      east: surfaces[stateAt(g.east, NOW)].condition,
+      west:
+        at >= contraflow.span[0] && at < contraflow.span[1]
+          ? "Two-way"
+          : surfaces[stateAt(g.west, NOW)].condition,
+    };
+  };
+  for (const w of works.filter((w) => w.sides))
+    assert.deepEqual(today((w.span[0] + w.span[1]) / 2), w.sides, w.id);
+  for (let i = 1; i < steps.length; i++) {
+    assert.ok(rebuilt(i) >= rebuilt(i - 1));
+    assert.ok(mainTested(i) >= mainTested(i - 1) && mainTested(i) <= mainLength);
+  }
 });

@@ -4,6 +4,17 @@ const LNG = 0.907; // cos(latitude) at Karachi
 const METRES = 111320;
 export const metres = (a: Point, b: Point) => Math.hypot((a[0] - b[0]) * LNG, a[1] - b[1]) * METRES;
 
+/** Flat metres around the middle of University Road, for the 3D view: x runs east, z runs south. */
+const HOME: Point = [67.0985, 24.9065];
+export const toMetres = ([lng, lat]: Point): Point => [
+  (lng - HOME[0]) * LNG * METRES,
+  (HOME[1] - lat) * METRES,
+];
+export const fromMetres = (x: number, z: number): Point => [
+  HOME[0] + x / LNG / METRES,
+  HOME[1] - z / METRES,
+];
+
 /** Nearest place on a line: metres away from it, and metres along it from the start. */
 export function locate(p: Point, line: Point[]) {
   let along = 0,

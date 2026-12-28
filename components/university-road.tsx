@@ -1,16 +1,18 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
   ArrowUpRight,
+  Box,
   CalendarClock,
   Check,
   Footprints,
   HardHat,
   Info,
   Link2,
+  Map as MapIcon,
   MapPin,
   MessageSquareWarning,
   Newspaper,
@@ -46,6 +48,7 @@ import { useCity } from "./context";
 import { conditionIcons, Landmarks, Lanes, SpotPins, workIcons } from "./corridor-map";
 import { MapSurface } from "./map-surface";
 import { Headlines } from "./news";
+import { Road3D } from "./road-3d";
 import { dayMonth, Selector } from "./ui";
 
 /** Every report the page relies on, newest first. */
@@ -342,6 +345,7 @@ export function UniversityRoad() {
   const [kind, setKind] = useState<WorkKind | "All">("All");
   const [trips, fly] = useState(0);
   const [pressed, press] = useState<Point>();
+  const [solid, setSolid] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const map = useRef<HTMLElement>(null);
   const work = selected ? workById(selected) : undefined;
@@ -352,12 +356,21 @@ export function UniversityRoad() {
     press(undefined);
     fly((n) => n + 1);
     panel.current?.scrollTo({ top: 0 });
-    window.history.replaceState(null, "", id ? "#" + id : window.location.pathname);
+    const { pathname, search } = window.location;
+    window.history.replaceState(null, "", pathname + search + (id ? "#" + id : ""));
     if (scroll) map.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, []);
+  const show = (in3d: boolean) => {
+    setSolid(in3d);
+    press(undefined);
+    fly((n) => n + 1);
+    const { pathname, hash } = window.location;
+    window.history.replaceState(null, "", pathname + (in3d ? "?view=3d" : "") + hash);
+  };
   useEffect(() => {
     const read = () => {
       const id = window.location.hash.slice(1);
+      setSolid(new URLSearchParams(window.location.search).get("view") === "3d");
       select(workById(id)?.id);
       fly((n) => n + 1);
     };
@@ -374,7 +387,14 @@ export function UniversityRoad() {
     };
   }, [open]);
 
-  const mine = complaints.filter((c) => !c.sample && c.status !== "Resolved" && onCorridor(c.point));
+  const mine = useMemo(
+    () => complaints.filter((c) => !c.sample && c.status !== "Resolved" && onCorridor(c.point)),
+    [complaints],
+  );
+  const pins = useMemo(
+    () => mine.map((c) => ({ id: c.id, point: c.point, label: "Your report: " + c.category })),
+    [mine],
+  );
   const listed = [...stretches, ...spots]
     .filter(shown)
     .sort(
@@ -399,6 +419,17 @@ export function UniversityRoad() {
           <MessageSquareWarning size={17} /> Report a problem
         </button>
       </div>
+      <div className="view-switch" role="group" aria-label="How to see the road">
+        <button aria-pressed={!solid} onClick={() => show(false)}>
+          <MapIcon size={17} /> Map
+        </button>
+        <button aria-pressed={solid} onClick={() => show(true)}>
+          <Box size={17} /> 3D model
+        </button>
+        <span>
+          {solid ? "Drag to move, pinch or scroll to zoom" : "See the trench, pipes and new lanes in 3D"}
+        </span>
+      </div>
       <div className="chips" role="group" aria-label="Type of work">
         {(["All", ...workKinds] as const).map((k) => (
           <button
@@ -415,83 +446,96 @@ export function UniversityRoad() {
           </button>
         ))}
       </div>
-      <div className="corridor-grid">
+      <div className={"corridor-grid" + (solid ? " solid" : "")}>
         <section className="panel corridor-map" ref={map} aria-label="University Road map">
-          <div className="map-view">
-            <MapSurface focus={focus} span={span} tilt={0} trip={trips} onPress={press}>
-              {(project, camera) => (
-                <>
-                  <Lanes
-                    project={project}
-                    camera={camera}
-                    select={open}
-                    selected={selected}
-                    shown={shown}
-                  />
-                  <Landmarks project={project} camera={camera} />
-                  <SpotPins project={project} select={open} selected={selected} shown={shown} />
-                  {mine.map((c) => {
-                    const [left, top] = project(c.point);
-                    return (
-                      <button
-                        key={c.id}
-                        className="pin mine"
-                        style={{ left, top }}
-                        aria-label={"Your report " + c.id + ", " + c.category}
-                        onClick={() => showTicket(c.id)}
-                      >
-                        <MessageSquareWarning size={15} />
-                        <span className="map-tip">Your report: {c.category}</span>
-                      </button>
-                    );
-                  })}
-                  {pressed &&
-                    (() => {
-                      const [left, top] = project(pressed);
+          {solid ? (
+            <Road3D
+              selected={selected}
+              trip={trips}
+              pins={pins}
+              pressed={pressed}
+              press={press}
+              select={open}
+              openPin={showTicket}
+              leave={() => show(false)}
+            />
+          ) : (
+            <div className="map-view">
+              <MapSurface focus={focus} span={span} tilt={0} trip={trips} onPress={press}>
+                {(project, camera) => (
+                  <>
+                    <Lanes
+                      project={project}
+                      camera={camera}
+                      select={open}
+                      selected={selected}
+                      shown={shown}
+                    />
+                    <Landmarks project={project} camera={camera} />
+                    <SpotPins project={project} select={open} selected={selected} shown={shown} />
+                    {mine.map((c) => {
+                      const [left, top] = project(c.point);
                       return (
-                        <MapPin className="pick-pin" size={34} fill="#529dff" style={{ left, top }} />
+                        <button
+                          key={c.id}
+                          className="pin mine"
+                          style={{ left, top }}
+                          aria-label={"Your report " + c.id + ", " + c.category}
+                          onClick={() => showTicket(c.id)}
+                        >
+                          <MessageSquareWarning size={15} />
+                          <span className="map-tip">Your report: {c.category}</span>
+                        </button>
                       );
-                    })()}
-                </>
-              )}
-            </MapSurface>
-            <div className="map-legend">
-              {(Object.keys(conditions) as Condition[]).map((c) => (
-                <span key={c} title={conditions[c].meaning}>
-                  <i className={"swatch is-" + c} />
-                  {conditions[c].label}
-                </span>
-              ))}
-            </div>
-            {pressed ? (
-              <div className="press-card" role="status">
-                <div>
-                  <strong>{placeName(pressed)}</strong>
-                  <small>
-                    {spot?.stretch ? spot.stretch.name : "Off University Road"} · {pressed[1].toFixed(5)}
-                    , {pressed[0].toFixed(5)}
-                  </small>
-                </div>
-                <button
-                  className="primary"
-                  onClick={() => report({ point: pressed, location: placeName(pressed) })}
-                >
-                  Report here
-                </button>
-                <button
-                  className="icon-btn small"
-                  aria-label="Remove pin"
-                  onClick={() => press(undefined)}
-                >
-                  <X />
-                </button>
+                    })}
+                    {pressed &&
+                      (() => {
+                        const [left, top] = project(pressed);
+                        return (
+                          <MapPin className="pick-pin" size={34} fill="#529dff" style={{ left, top }} />
+                        );
+                      })()}
+                  </>
+                )}
+              </MapSurface>
+              <div className="map-legend">
+                {(Object.keys(conditions) as Condition[]).map((c) => (
+                  <span key={c} title={conditions[c].meaning}>
+                    <i className={"swatch is-" + c} />
+                    {conditions[c].label}
+                  </span>
+                ))}
               </div>
-            ) : (
-              <span className="map-hint">
-                Tap a road for details, or anywhere to report a problem there
-              </span>
-            )}
-          </div>
+              {pressed ? (
+                <div className="press-card" role="status">
+                  <div>
+                    <strong>{placeName(pressed)}</strong>
+                    <small>
+                      {spot?.stretch ? spot.stretch.name : "Off University Road"} ·{" "}
+                      {pressed[1].toFixed(5)}, {pressed[0].toFixed(5)}
+                    </small>
+                  </div>
+                  <button
+                    className="primary"
+                    onClick={() => report({ point: pressed, location: placeName(pressed) })}
+                  >
+                    Report here
+                  </button>
+                  <button
+                    className="icon-btn small"
+                    aria-label="Remove pin"
+                    onClick={() => press(undefined)}
+                  >
+                    <X />
+                  </button>
+                </div>
+              ) : (
+                <span className="map-hint">
+                  Tap a road for details, or anywhere to report a problem there
+                </span>
+              )}
+            </div>
+          )}
         </section>
         <section className="panel work-panel" ref={panel} aria-label="Work sites">
           {work ? (
