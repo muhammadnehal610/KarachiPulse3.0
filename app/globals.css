@@ -1,46 +1,102 @@
 @import "tailwindcss";
 
 :root {
+  /* City of Lights, the default */
   color-scheme: dark;
-  --bg: #080f1c;
-  --header: #0b192c;
-  --surface: #101d2e;
-  --inner: #0c1727;
-  --border: #243348;
-  --line: #213045;
-  --text: #f5f8fd;
-  --body: #c0cbda;
-  --muted: #95a6bd;
-  --hover: #192b41;
-  --green: #22d5a4;
-  --bright: #21dba6;
-  --blue: #529dff;
-  --amber: #ffb029;
-  --red: #ff6571;
-  --violet: #c08bff;
+  --bg: #071b24;
+  --header: #0b2733;
+  --surface: #0f303d;
+  --inner: #0b2733;
+  --border: #22505f;
+  --line: #1a4351;
+  --text: #fff8e8;
+  --body: #cddcdb;
+  --muted: #98b3b7;
+  --hover: #174250;
+  --accent: #ffc638;
+  --primary: #ffc01f;
+  --on-primary: #2b1c00;
+  --green: #2bd9a0;
+  --blue: #5fb0ff;
+  --amber: #ff9f4d;
+  --red: #ff868e;
+  --violet: #c79bff;
+  --wordmark: #ffc01f;
+  --sky: linear-gradient(#0b2733, #14606a);
+  --skyline: url(/brand/skyline-lights.svg);
+  /* Painted reflective tape, as on Karachi's minibuses */
+  --patti: repeating-linear-gradient(118deg, #e6237b 0 11px, #fff4dc 11px 21px);
+  /* Maps stay dark in every theme */
+  --on-map: #ffce4d;
   --gap: 20px;
   --pad: clamp(20px, 2.35vw, 44px);
   --head: 63px;
-  --title: "Plus Jakarta Sans Variable", sans-serif;
+  --title: "Baloo Bhaijaan 2 Variable", sans-serif;
 }
-:root[data-theme="light"] {
+:root[data-theme="w11"] {
+  --bg: #1d0617;
+  --header: #2e0a24;
+  --surface: #3a102e;
+  --inner: #2e0a24;
+  --border: #67284f;
+  --line: #521d3f;
+  --text: #fff6e4;
+  --body: #ecd5df;
+  --muted: #cda5b9;
+  --hover: #4d1a3d;
+  --accent: #ffc638;
+  --primary: #ff5fa5;
+  --on-primary: #2e0418;
+  --red: #ff8080;
+  --blue: #7dbcff;
+  --violet: #d0a8ff;
+  --sky: linear-gradient(#3d0d30, #b3235f 62%, #ff8a3c);
+  --skyline: url(/brand/skyline-w11.svg);
+  --patti: repeating-linear-gradient(118deg, #ffc01f 0 11px, #17a59f 11px 21px, #e6237b 21px 32px);
+}
+:root[data-mode="light"] {
   color-scheme: light;
-  --bg: #eef3f8;
+  --green: #007a55;
+  --blue: #1c62bd;
+  --amber: #a84f00;
+  --red: #bf2338;
+  --violet: #7237c6;
+  --wordmark: #d3156a;
+  --patti: repeating-linear-gradient(118deg, #e6237b 0 11px, #ffc01f 11px 21px);
+}
+:root[data-theme="clifton"] {
+  --bg: #eaf5f4;
   --header: #fff;
   --surface: #fff;
-  --inner: #f8fafc;
-  --border: #d7e1eb;
-  --line: #e1e9f1;
-  --text: #0b192c;
-  --body: #3e546c;
-  --muted: #596b80;
-  --hover: #edf4fa;
-  --green: #008751;
-  --bright: #11cd95;
-  --blue: #216ed1;
-  --amber: #b86c00;
-  --red: #c92a3b;
-  --violet: #7a3fd1;
+  --inner: #f3faf9;
+  --border: #c8dfde;
+  --line: #dbebea;
+  --text: #0b2733;
+  --body: #2f4f5a;
+  --muted: #4d6972;
+  --hover: #e4f3f1;
+  --accent: #0a7277;
+  --sky: linear-gradient(#a9e0e6, #fdf0cf);
+  --skyline: url(/brand/skyline-clifton.svg);
+}
+:root[data-theme="chai"] {
+  --green: #006b4a;
+  --amber: #994600;
+  --bg: #f3e6ce;
+  --header: #fffaf0;
+  --surface: #fffaf0;
+  --inner: #faf0dc;
+  --border: #dfc9a3;
+  --line: #ebdabc;
+  --text: #35190d;
+  --body: #5b3d2b;
+  --muted: #705240;
+  --hover: #f5e6cb;
+  --accent: #0c676c;
+  --primary: #8a4720;
+  --on-primary: #fff6e4;
+  --sky: linear-gradient(#f6cf94, #fbe8c4);
+  --skyline: url(/brand/skyline-chai.svg);
 }
 * {
   box-sizing: border-box;
@@ -97,7 +153,7 @@ h3,
 .number {
   font-family: var(--title);
   font-weight: 750;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.012em;
 }
 h1 {
   font-size: clamp(25px, 2.3vw, 35px);
@@ -109,7 +165,7 @@ h2 {
   gap: 10px;
   font-size: 18px;
   line-height: 1.4;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.005em;
 }
 h2 > svg {
   width: 21px;
@@ -119,7 +175,7 @@ h2 > svg {
 h3 {
   font-size: 15px;
   line-height: 1.4;
-  letter-spacing: -0.017em;
+  letter-spacing: 0;
   font-weight: 700;
 }
 p {
@@ -206,7 +262,7 @@ main.wrap {
 }
 .link {
   font-size: 13px;
-  color: var(--green);
+  color: var(--accent);
   font-weight: 600;
 }
 .link svg {
@@ -218,18 +274,17 @@ main.wrap {
   text-underline-offset: 3px;
 }
 .primary {
-  background: var(--bright);
+  background: var(--primary);
   font-weight: 680;
   letter-spacing: -0.015em;
-  border: 1px solid #4cf5c04d;
-  color: #05271f;
+  border: 1px solid transparent;
+  color: var(--on-primary);
   border-radius: 9px;
   min-height: 40px;
   padding: 9px 16px;
-  box-shadow: 0 2px 8px #00b17e12;
 }
 .primary:hover:not(:disabled) {
-  background: #5fe7bd;
+  background: color-mix(in srgb, var(--primary) 84%, white);
 }
 .control,
 .district {
@@ -250,7 +305,7 @@ main.wrap {
   border-radius: 50%;
 }
 .accent {
-  color: var(--green);
+  color: var(--accent);
 }
 .blue {
   color: var(--blue);
@@ -274,21 +329,18 @@ nav a {
 }
 .brand {
   font-size: 24px;
-  letter-spacing: -1.2px;
+  letter-spacing: -0.4px;
   font-weight: 800;
   gap: 8px;
   line-height: 1;
   white-space: nowrap;
 }
 .brand b {
-  color: var(--green);
+  color: var(--wordmark);
   font-weight: 800;
 }
 .brand img {
   width: 43px;
-}
-[data-theme="light"] .brand img {
-  filter: brightness(0.62);
 }
 nav {
   gap: clamp(12px, 2vw, 38px);
@@ -307,7 +359,7 @@ nav a:hover {
   color: var(--text);
 }
 nav a[aria-current] {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 650;
 }
 .desktop-nav a[aria-current]:after {
@@ -355,7 +407,7 @@ nav a[aria-current] {
   width: 100%;
 }
 .language-pop > button {
-  color: var(--green);
+  color: var(--accent);
   border-radius: 7px;
   background: var(--hover);
 }
@@ -381,7 +433,7 @@ nav a[aria-current] {
 .live {
   font-size: 11px;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--accent);
   font-weight: 750;
   letter-spacing: 0.075em;
   padding-inline-end: 18px;
@@ -574,11 +626,11 @@ nav a[aria-current] {
   color: var(--muted);
 }
 .project-row:hover h3 {
-  color: var(--green);
+  color: var(--accent);
 }
-[data-theme="light"] .project-meter b,
-[data-theme="light"] .badge[style],
-[data-theme="light"] .dialog-body strong[style] {
+[data-mode="light"] .project-meter b,
+[data-mode="light"] .badge[style],
+[data-mode="light"] .dialog-body strong[style] {
   filter: brightness(0.65);
 }
 .map-card.expanded {
@@ -602,7 +654,7 @@ nav a[aria-current] {
   align-items: center;
 }
 .district:focus-within {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent);
 }
 .district select {
   inset: 0;
@@ -631,7 +683,7 @@ nav a[aria-current] {
   margin-block: 3px;
 }
 input[type="checkbox"] {
-  accent-color: var(--green);
+  accent-color: var(--accent);
   width: 15px;
   height: 15px;
 }
@@ -644,8 +696,8 @@ input[type="checkbox"] {
   border-radius: 0 0 14px 14px;
   color: white;
   min-height: 360px;
-  --map: #0c182af5;
-  --edge: #39495d;
+  --map: #0b2430f5;
+  --edge: #2d4d59;
 }
 .surface,
 .static-map,
@@ -796,12 +848,12 @@ input[type="checkbox"] {
 }
 .map-tabs button:hover,
 .map-controls button:hover {
-  background: #203247;
+  background: #1c4350;
 }
 .map-tabs button[aria-pressed="true"] {
-  background: #143f3e;
-  color: #3ce2b0;
-  box-shadow: inset 0 0 0 1px #1b6056;
+  background: #ffc01f24;
+  color: var(--on-map);
+  box-shadow: inset 0 0 0 1px #ffc01f59;
 }
 .map-legend {
   bottom: 17px;
@@ -850,7 +902,7 @@ input[type="checkbox"] {
   height: 46px;
 }
 .map-controls button[aria-pressed="true"] {
-  color: #24dfa9;
+  color: var(--on-map);
 }
 .map-controls svg {
   width: 18px;
@@ -941,8 +993,8 @@ input[type="checkbox"] {
   justify-content: center;
 }
 .segmented button[aria-pressed="true"] {
-  color: var(--green);
-  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .chart-body {
   padding: 20px 24px;
@@ -1025,10 +1077,15 @@ footer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url(/skyline.svg) no-repeat bottom right / auto 85%;
+  background: var(--skyline) no-repeat bottom right / auto 100%;
   z-index: -1;
-  opacity: 0.27;
-  mask-image: linear-gradient(to left, black, transparent 57%);
+  opacity: 0.6;
+  mask-image: linear-gradient(to left, black, transparent 62%);
+}
+.page-title:has(> .primary):after {
+  right: 200px;
+  opacity: 0.4;
+  mask-image: linear-gradient(to left, black 18%, transparent 36%);
 }
 .page-title p {
   margin-top: 7px;
@@ -1076,9 +1133,9 @@ footer {
 .segments button:hover,
 .segments button[aria-pressed="true"],
 .vote[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--green) 9%, var(--surface));
-  color: var(--green);
-  border-color: color-mix(in srgb, var(--green) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .traffic-grid .map-card {
   min-height: 550px;
@@ -1133,14 +1190,14 @@ footer {
   grid-template-columns: 1fr 1.6fr;
   gap: 8%;
   padding: clamp(22px, 3vw, 56px);
-  background: var(--surface) url(/skyline.svg) no-repeat -70px bottom / 44% auto;
+  background: var(--surface) var(--skyline) no-repeat left bottom / auto 120px;
 }
 .eyebrow {
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--accent);
 }
 .mayor h2 {
   margin: 6px 0;
@@ -1157,9 +1214,9 @@ footer {
   inset-inline-start: -6px;
   width: 11px;
   height: 11px;
-  background: var(--green);
+  background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 5px #18d3a218;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 .mayor li:last-child {
   padding-bottom: 0;
@@ -1266,7 +1323,7 @@ dialog.drawer {
   border-color: #00875144;
 }
 .phases .current {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 650;
 }
 .phases .current span {
@@ -1274,7 +1331,7 @@ dialog.drawer {
   font-size: 11px;
 }
 .current i {
-  background: var(--green);
+  background: var(--accent);
   color: var(--surface);
 }
 .traffic-box,
@@ -1354,7 +1411,7 @@ dialog.drawer {
   cursor: ew-resize;
 }
 .compare:focus-within {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent);
 }
 .compare i {
   width: 2px;
@@ -1536,7 +1593,7 @@ textarea::placeholder {
   font-size: 13px;
 }
 .dropzone:hover {
-  border-color: var(--green);
+  border-color: var(--accent);
 }
 .photo-preview {
   height: 200px;
@@ -1558,7 +1615,7 @@ textarea::placeholder {
   gap: 15px;
   align-items: center;
   user-select: text;
-  color: var(--green);
+  color: var(--accent);
   background: var(--inner);
   border: 1px solid var(--line);
   font-size: 21px;
@@ -1574,17 +1631,17 @@ textarea::placeholder {
   isolation: isolate;
   position: relative;
 }
-.header-inner:before {
+header:after,
+footer:before {
   content: "";
-  position: absolute;
-  bottom: 0;
-  left: var(--pad);
-  height: 72%;
-  width: clamp(290px, 28vw, 500px);
-  background: url(/skyline.svg) no-repeat bottom left / contain;
-  z-index: -1;
-  opacity: 0.16;
-  mask-image: linear-gradient(90deg, transparent 5%, #000 70%, transparent);
+  display: block;
+  height: 5px;
+  background: var(--patti);
+}
+footer:before {
+  flex-basis: 100%;
+  border-radius: 3px;
+  margin-bottom: 14px;
 }
 .ticker-scroll {
   animation-delay: 6s;
@@ -1874,7 +1931,6 @@ textarea::placeholder {
   }
   .brand {
     font-size: 19px;
-    letter-spacing: -0.85px;
     gap: 4px;
   }
   .brand img {
@@ -2258,7 +2314,7 @@ textarea::placeholder {
 }
 .is-Works {
   --state: var(--amber);
-  --lane: #ffad21;
+  --lane: #ff9433;
 }
 .is-Open {
   --state: var(--green);
@@ -2336,11 +2392,11 @@ textarea::placeholder {
 }
 .chip[aria-pressed="true"],
 .chip[aria-pressed="true"] b {
-  color: var(--green);
+  color: var(--accent);
 }
 .chip[aria-pressed="true"] {
-  border-color: var(--green);
-  background: color-mix(in srgb, var(--green) 9%, var(--surface));
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
 }
 
 .analytics .panel-head {
@@ -2507,7 +2563,7 @@ textarea::placeholder {
   margin-top: 5px;
 }
 .work-detail h3 svg {
-  color: var(--green);
+  color: var(--accent);
 }
 .work-detail p,
 .work-detail li {
@@ -2865,7 +2921,7 @@ textarea::placeholder {
   font-size: 13.5px;
 }
 .road-now button:hover {
-  color: var(--green);
+  color: var(--accent);
 }
 .route-head {
   display: flex;
@@ -2911,13 +2967,13 @@ textarea::placeholder {
   gap: 7px;
 }
 .channels .control:hover {
-  border-color: var(--green);
+  border-color: var(--accent);
   color: var(--text);
 }
 .send summary {
   font-size: 13px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--accent);
 }
 .send pre {
   margin-top: 9px;
@@ -3060,9 +3116,9 @@ textarea::placeholder {
   background: var(--hover);
 }
 .view-switch button[aria-pressed="true"] {
-  border-color: var(--green);
-  color: var(--green);
-  background: color-mix(in srgb, var(--green) 12%, var(--surface));
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
 }
 .view-switch span {
   margin-inline-start: 8px;
@@ -3095,8 +3151,8 @@ textarea::placeholder {
   overflow: hidden;
   background: #182536;
   color: #fff;
-  --map: #0c182af0;
-  --edge: #39495d;
+  --map: #0b2430f0;
+  --edge: #2d4d59;
 }
 .road3d-stage canvas {
   position: absolute;
@@ -3110,7 +3166,7 @@ textarea::placeholder {
   cursor: grabbing;
 }
 .road3d-stage canvas:focus-visible {
-  outline: 2px solid var(--bright);
+  outline: 2px solid var(--primary);
   outline-offset: -3px;
 }
 .road3d-tags {
@@ -3256,16 +3312,16 @@ textarea::placeholder {
   color: #eff5fd;
 }
 .road3d-tools .chip:hover {
-  background: #203247;
+  background: #1c4350;
 }
 .road3d-tools .chip[aria-pressed="true"] {
-  border-color: #24dfa9;
-  color: #3ce2b0;
+  border-color: var(--on-map);
+  color: var(--on-map);
 }
 .road3d-tools .chip.hot {
-  background: #21dba6;
-  border-color: #21dba6;
-  color: #04150f;
+  background: #ffc01f;
+  border-color: #ffc01f;
+  color: #2b1c00;
 }
 .road3d-wait {
   position: absolute;
@@ -3283,7 +3339,7 @@ textarea::placeholder {
   height: 18px;
   border-radius: 50%;
   border: 2.5px solid #ffffff33;
-  border-top-color: #22d5a4;
+  border-top-color: var(--on-map);
   animation: spin3d 0.8s linear infinite;
 }
 @keyframes spin3d {
@@ -3327,7 +3383,7 @@ textarea::placeholder {
   height: 24px;
   border-radius: 6px;
   background: #fff;
-  border: 3px solid #0c182a;
+  border: 3px solid #0b2430;
   box-shadow: 0 0 0 1px #8fa1b7;
 }
 .road3d-slider input::-moz-range-thumb {
@@ -3335,11 +3391,11 @@ textarea::placeholder {
   height: 19px;
   border-radius: 6px;
   background: #fff;
-  border: 3px solid #0c182a;
+  border: 3px solid #0b2430;
   box-shadow: 0 0 0 1px #8fa1b7;
 }
 .road3d-slider input:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -3405,9 +3461,9 @@ textarea::placeholder {
   background: var(--hover);
 }
 .road3d-time li button[aria-current] {
-  background: var(--bright);
-  border-color: var(--bright);
-  color: #04150f;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
 }
 .road3d-story {
   display: grid;
@@ -3425,7 +3481,7 @@ textarea::placeholder {
 }
 .road3d-story a {
   margin-inline-end: 9px;
-  color: var(--green);
+  color: var(--accent);
   white-space: nowrap;
 }
 .road3d-story a svg {
@@ -3471,10 +3527,10 @@ textarea::placeholder {
   background: var(--line);
 }
 .road3d-story meter::-webkit-meter-optimum-value {
-  background: var(--bright);
+  background: var(--primary);
 }
 .road3d-story meter::-moz-meter-bar {
-  background: var(--bright);
+  background: var(--primary);
 }
 .road3d-truth {
   display: flex;
@@ -3565,5 +3621,136 @@ textarea::placeholder {
   .road3d-tools .chip {
     padding: 8px 10px;
     font-size: 12px;
+  }
+}
+
+/* Karachi Pulse identity */
+[lang="ur"] {
+  font-family: "Noto Nastaliq Urdu", serif;
+}
+.theme-pop {
+  width: 312px;
+  display: grid;
+  gap: 3px;
+}
+.theme-pop button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  text-align: start;
+  font-weight: 600;
+  color: var(--body);
+}
+.theme-pop button > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.theme-pop [lang="ur"] {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 2.1;
+  color: var(--muted);
+}
+.theme-pop button:hover,
+.theme-pop button[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+.theme-pop button > svg {
+  color: var(--accent);
+}
+.theme-pop button:not([aria-pressed="true"]) {
+  padding-inline-end: 39px;
+}
+.theme-pop i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: conic-gradient(var(--b) 0 25%, var(--c) 0 50%, var(--a) 0);
+}
+.salaam {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px 34px;
+  min-height: 116px;
+  padding: 16px 26px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--sky);
+}
+.salaam:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 567px);
+  z-index: -1;
+  background: var(--skyline) no-repeat right bottom / auto 100px;
+  mask-image: linear-gradient(90deg, transparent, black 34%);
+}
+.salaam p {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text);
+}
+.nabz {
+  height: 50px;
+  color: var(--wordmark);
+}
+.wait {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+.wait img {
+  animation: glow 0.9s ease-in-out infinite alternate;
+}
+.wait span {
+  margin-top: 14px;
+  width: 150px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--patti);
+}
+@keyframes glow {
+  to {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wait img {
+    animation: none;
+  }
+}
+@media (max-width: 1110px) {
+  .nabz {
+    display: none;
+  }
+}
+@media (max-width: 590px) {
+  .salaam {
+    padding: 14px 16px 84px;
+  }
+  .salaam h1 {
+    font-size: 23px;
+  }
+  .salaam:before {
+    background-size: auto 84px;
+    background-position: 60% bottom;
+    mask-image: none;
+  }
+  .theme-pop {
+    position: fixed;
+    top: 60px;
+    right: var(--pad);
   }
 }

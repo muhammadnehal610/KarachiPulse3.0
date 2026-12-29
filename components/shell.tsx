@@ -2,11 +2,10 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, type CSSProperties } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import {
-  Sun,
-  Moon,
+  Palette,
   Globe,
   ChevronDown,
   Plus,
@@ -41,6 +40,7 @@ import { CityContext, type ReportStart } from "./context";
 import { topicIcons, timePKT } from "./ui";
 import { useNews } from "./use-news";
 import type { NewsItem } from "@/lib/news";
+import { applyTheme, themes, type Theme } from "@/lib/themes";
 import { Inspection } from "./inspection";
 import { ReportForm, Ticket } from "./complaints";
 
@@ -109,7 +109,7 @@ function Ticker({ news, showWork }: { news: NewsItem[]; showWork: (id: string) =
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <Icon size={16} style={{ color: "var(--green)" }} />
+                      <Icon size={16} style={{ color: "var(--accent)" }} />
                       {n.title} <small>{n.source}</small>
                     </a>
                   );
@@ -132,45 +132,34 @@ function Ticker({ news, showWork }: { news: NewsItem[]; showWork: (id: string) =
 }
 function Header({ report }: { report: () => void }) {
   const path = usePathname();
-  const [light, theme] = useState(false);
-  const [language, toggleLanguage] = useState(false);
-  const [mobile, menu] = useState(false);
+  const [theme, setTheme] = useState<Theme["id"]>("lights");
+  const [open, setOpen] = useState<"theme" | "language" | "menu">();
   const controls = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const click = (e: Event) => {
-      if (!controls.current?.contains(e.target as Node)) {
-        toggleLanguage(false);
-        menu(false);
-      }
+      if (!controls.current?.contains(e.target as Node)) setOpen(undefined);
     };
     const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        toggleLanguage(false);
-        menu(false);
-      }
+      if (e.key === "Escape") setOpen(undefined);
     };
     document.addEventListener("pointerdown", click);
     document.addEventListener("keydown", escape);
-    requestAnimationFrame(() => theme(document.documentElement.dataset.theme === "light"));
+    requestAnimationFrame(() => {
+      const saved = themes.find((t) => t.id === document.documentElement.dataset.theme);
+      if (saved) setTheme(saved.id);
+    });
     return () => {
       document.removeEventListener("pointerdown", click);
       document.removeEventListener("keydown", escape);
     };
   }, []);
-  function switchTheme() {
-    const value = light ? "dark" : "light";
-    document.documentElement.dataset.theme = value;
-    theme(!light);
-    try {
-      localStorage.setItem("kp-theme", value);
-    } catch {}
-  }
+  const toggle = (name: typeof open) => setOpen(open === name ? undefined : name);
   const links = nav.map(({ href, name, Icon }) => (
     <Link
       key={href}
       aria-current={href === path ? "page" : undefined}
       href={href}
-      onClick={() => menu(false)}
+      onClick={() => setOpen(undefined)}
     >
       <Icon size={17} />
       {name}
@@ -180,39 +169,64 @@ function Header({ report }: { report: () => void }) {
     <header>
       <div className="wrap header-inner">
         <Link href="/" className="brand" aria-label="Karachi Pulse overview">
-          <Image unoptimized src="/icon.svg" alt="" width={46} height={44} />
+          <Image unoptimized loading="eager" src="/brand/mark.svg" alt="" width={44} height={44} />
           <span>
-            Karachi<b>Pulse</b>
+            Karachi <b>Pulse</b>
           </span>
         </Link>
         <nav aria-label="Primary" className="desktop-nav">
           {links}
         </nav>
         <div ref={controls} className="header-actions">
-          <button
-            className="icon-btn"
-            onClick={switchTheme}
-            aria-label={"Switch to " + (light ? "dark" : "light") + " mode"}
-          >
-            {light ? <Moon /> : <Sun />}
-          </button>
+          <div className="relative">
+            <button
+              className="icon-btn"
+              aria-label="Choose a theme"
+              aria-expanded={open === "theme"}
+              onClick={() => toggle("theme")}
+            >
+              <Palette />
+            </button>
+            {open === "theme" && (
+              <div className="popover theme-pop" role="group" aria-label="Themes">
+                {themes.map((t) => (
+                  <button
+                    key={t.id}
+                    aria-pressed={t.id === theme}
+                    onClick={() => {
+                      applyTheme(t);
+                      setTheme(t.id);
+                    }}
+                  >
+                    <i
+                      style={{ "--a": t.swatch[0], "--b": t.swatch[1], "--c": t.swatch[2] } as CSSProperties}
+                    />
+                    <span>
+                      {t.name}
+                      <span lang="ur" dir="rtl">
+                        {t.urdu}
+                      </span>
+                    </span>
+                    {t.id === theme && <Check size={17} />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <div className="relative">
             <button
               aria-label="Language"
               className="language"
-              aria-expanded={language}
-              onClick={() => {
-                toggleLanguage(!language);
-                menu(false);
-              }}
+              aria-expanded={open === "language"}
+              onClick={() => toggle("language")}
             >
               <Globe size={17} />
               <span>EN</span>
               <ChevronDown size={13} />
             </button>
-            {language && (
+            {open === "language" && (
               <div className="popover language-pop">
-                <button onClick={() => toggleLanguage(false)}>
+                <button onClick={() => setOpen(undefined)}>
                   English <Check size={16} />
                 </button>
                 <div>
@@ -227,8 +241,7 @@ function Header({ report }: { report: () => void }) {
           <button
             className="primary"
             onClick={() => {
-              menu(false);
-              toggleLanguage(false);
+              setOpen(undefined);
               report();
             }}
           >
@@ -240,15 +253,12 @@ function Header({ report }: { report: () => void }) {
           <button
             className="mobile-menu icon-btn"
             aria-label="Navigation menu"
-            aria-expanded={mobile}
-            onClick={() => {
-              menu(!mobile);
-              toggleLanguage(false);
-            }}
+            aria-expanded={open === "menu"}
+            onClick={() => toggle("menu")}
           >
-            {mobile ? <X /> : <Menu />}
+            {open === "menu" ? <X /> : <Menu />}
           </button>
-          {mobile && (
+          {open === "menu" && (
             <nav className="mobile-nav popover" aria-label="Mobile">
               {links}
             </nav>

@@ -20,12 +20,12 @@ npm run build
 npm start
 ```
 
-The app uses TypeScript, React, Tailwind CSS, Inter, Plus Jakarta Sans, Lucide, Framer Motion, MapLibre GL JS, three.js and Recharts. Deployment requires a Next.js compatible Node server. Serve over HTTPS for browser geolocation outside localhost.
+The app uses TypeScript, React, Tailwind CSS, Inter, Baloo Bhaijaan 2, Noto Nastaliq Urdu, Lucide, Framer Motion, MapLibre GL JS, three.js and Recharts. Deployment requires a Next.js compatible Node server. Serve over HTTPS for browser geolocation outside localhost.
 
 ## Try the portal
 
 - **Overview** at `/` shows the University Road closure, the pipeline deadline, today's headline count, your open reports, the city map, tracked projects and the news.
-- **University Road** at `/university-road` maps both carriageways from Numaish to Safoora. Red dashes are closed, purple carries traffic both ways, amber is open beside construction and green is new and open. Select a stretch or pin for diversions, the builder, the deadline and sources. Tap anywhere else to drop a pin and report a problem there. **Check my trip** lists the works between two landmarks for your direction. Each entry has its own link, such as `/university-road#hassan-nipa`.
+- **University Road** at `/university-road` maps both carriageways from Numaish to Safoora. Red dashes are closed, purple carries traffic both ways, orange is open beside construction and green is new and open. Select a stretch or pin for diversions, the builder, the deadline and sources. Tap anywhere else to drop a pin and report a problem there. **Check my trip** lists the works between two landmarks for your direction. Each entry has its own link, such as `/university-road#hassan-nipa`.
 - **3D model** on the same page, or at `/university-road?view=3d`, shows the whole road in 3D. Zoom into the trench, step through the reported stages from November 2025 to the planned finish, fly along the road, make the ground over the water mains see-through, and tap to report a spot. It is a model built from published reports, not a live camera. The daylight and haze follow Karachi now. Cars, machines, trench depth and bus station places are illustrative.
 - **Projects** at `/projects` searches all project areas. University Road and the Green Line extension are sourced. The rest are marked Sample and are made up.
 - **Traffic & News** at `/traffic` groups the last seven days of headlines by day, with topic filters, search, a University Road filter, and today's weather and air quality. Speeds for other roads are samples.
@@ -40,7 +40,8 @@ The app uses TypeScript, React, Tailwind CSS, Inter, Plus Jakarta Sans, Lucide, 
 | `components/shell.tsx`, `context.ts` | Navigation, live ticker, theme, state, storage synchronization, dialogs |
 | `components/city-map.tsx`, `map-surface.tsx` | Layer controls, interactive projected lines, markers, MapLibre and fallback |
 | `components/university-road.tsx`, `corridor-map.tsx` | University Road page, carriageway lines, pins and landmarks |
-| `components/overview.tsx`, `analytics.tsx`, `news.tsx`, `use-news.ts` | Dashboard, charts, tracker, headlines and refresh |
+| `lib/themes.ts` | The four themes: City of Lights, Clifton Morning, Dhaba Chai and W-11 Minibus. Their colours are in `app/globals.css` |
+| `components/overview.tsx`, `salaam.tsx`, `analytics.tsx`, `news.tsx`, `use-news.ts` | Dashboard, charts, tracker, headlines and refresh |
 | `components/sections.tsx`, `inspection.tsx` | Directory, traffic, initiatives and project details |
 | `components/complaints.tsx`, `send-report.tsx`, `ui.tsx` | Reporting, sending to authorities, GPS, images, tickets, filters and shared controls |
 | `components/road-3d.tsx`, `lib/road3d/` | 3D model of University Road and its controls. three.js loads only when it opens |
@@ -51,9 +52,15 @@ The app uses TypeScript, React, Tailwind CSS, Inter, Plus Jakarta Sans, Lucide, 
 | `data/feed.ts` | TrafficProvider interface, sample speeds, monthly data, initiatives and milestones |
 | `data/complaints.ts` | Categories, sample tickets, message text, ID generator and validation |
 | `lib/` | News feeds and sorting, distance along a road, camera projection, map styles |
-| `public/` | Local maps, building GeoJSON, photos, skyline and credits |
+| `public/` | Local maps, building GeoJSON, photos, logo, skylines and credits |
 | `scripts/` | Optional map regeneration and responsive screenshot helper |
 | `tests/` | Node unit tests and Playwright browser checks |
+
+## Brand
+
+The logo is Mazar-e-Quaid above a pulse line, in a ring of lights like those on Karachi's painted minibuses. Keep the monument whole and upright, and never run the pulse or text across it. Don't add Quaid-e-Azam's name or portrait, which are protected by law in Pakistan. The tagline is کراچی کی نبض, "Karachi's pulse". The skylines show Habib Bank Plaza, Empress Market, Mazar-e-Quaid and the port. All of it was drawn for this project.
+
+Marigold, pink and peacock are brand colours. Red, orange, green, blue and purple only ever show status, so please don't use them for decoration. Kites, arrows, scales and party colours are left out on purpose, because the site has no political side.
 
 ## Map data and imagery
 

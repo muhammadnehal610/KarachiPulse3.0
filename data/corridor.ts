@@ -12,7 +12,7 @@ export type Condition = "Closed" | "Two-way" | "Works" | "Open";
 export const conditions: Record<Condition, { color: string; label: string; meaning: string }> = {
   Closed: { color: "#ff525c", label: "Closed", meaning: "Closed to through traffic" },
   "Two-way": { color: "#c08bff", label: "Two-way", meaning: "Carries both directions" },
-  Works: { color: "#ffad21", label: "Works", meaning: "Open beside construction" },
+  Works: { color: "#ff9433", label: "Works", meaning: "Open beside construction" },
   Open: { color: "#13d597", label: "New, open", meaning: "Finished and open to traffic" },
 };
 export const workKinds = ["Closures", "Water pipeline", "Red Line BRT", "Now open"] as const;

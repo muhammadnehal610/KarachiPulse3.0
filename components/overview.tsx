@@ -16,6 +16,7 @@ import { daysBetween, workById } from "@/data/corridor";
 import { useCity } from "./context";
 import { Progress, SampleTag } from "./ui";
 import { CityMap } from "./city-map";
+import { Salaam } from "./salaam";
 import { Headlines } from "./news";
 const Analytics = dynamic(() => import("./analytics"), {
   ssr: false,
@@ -135,7 +136,7 @@ export function ProjectRow({ project: p }: { project: Project }) {
 export function Overview() {
   return (
     <div className="stack">
-      <h1 className="sr-only">Karachi city overview</h1>
+      <Salaam />
       <Metrics />
       <div className="main-grid">
         <CityMap />

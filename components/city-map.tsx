@@ -36,8 +36,8 @@ import { useCity } from "./context";
 
 const tabs = { Projects: HardHat, Traffic: CarFront, Complaints: MessageSquareWarning };
 type Tab = keyof typeof tabs;
-const flowColors = { Heavy: "#ff525c", Moderate: "#ffad21", Clear: "#13d597" };
-const issueColors = { High: "#ff525c", Moderate: "#ffad21", Low: "#499aff" };
+const flowColors = { Heavy: "#ff525c", Moderate: "#ff9433", Clear: "#13d597" };
+const issueColors = { High: "#ff525c", Moderate: "#ff9433", Low: "#499aff" };
 const labels: [string, number, number, number?][] = [
   ["Karachi", 67.008, 24.855],
   ["Clifton", 67.019, 24.808],

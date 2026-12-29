@@ -659,7 +659,7 @@ export class RoadScene {
       ids.forEach((_, i) =>
         body.setColorAt(
           i,
-          new THREE.Color(k === 1 ? "#ffffff" : paints[Math.floor(dice() * paints.length)]),
+          new THREE.Color(k ? "#ffffff" : paints[Math.floor(dice() * paints.length)]),
         ),
       );
       body.castShadow = true;

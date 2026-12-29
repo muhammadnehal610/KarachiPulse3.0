@@ -109,9 +109,11 @@ test("GPS, pin, photo, complaint submission and persistent upvote", async ({ pag
 test("mobile navigation, theme, news and leadership links", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.getByLabel("Switch to light mode").click();
+  await page.getByLabel("Choose a theme").click();
+  await page.getByRole("button", { name: /^Dhaba Chai/ }).click();
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "chai");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   for (const route of [
     "University Road",
     "Projects",

@@ -7,7 +7,7 @@ export type Point = [number, number];
 export type District = "East" | "West" | "Central" | "South" | "Malir" | "Korangi" | "Keamari";
 export type Status = "In progress" | "Completed" | "Delayed" | "Planned";
 export const colors: Record<Status, string> = {
-  "In progress": "#ffad21",
+  "In progress": "#ff9433",
   Completed: "#15d29a",
   Delayed: "#ff505b",
   Planned: "#499aff",

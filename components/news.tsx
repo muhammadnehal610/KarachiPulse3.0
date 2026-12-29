@@ -95,7 +95,7 @@ const Failed = ({ retry, busy }: { retry: () => void; busy: boolean }) => (
   </div>
 );
 
-const quality = (aqi: number) =>
+export const quality = (aqi: number) =>
   aqi <= 50
     ? "Good"
     : aqi <= 100
